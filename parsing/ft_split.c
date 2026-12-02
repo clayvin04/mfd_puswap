@@ -101,13 +101,20 @@ char	**ft_split(char **s, int len, t_config *cfg, int *wordsSize)
 	size_t	words;
 	char	**res;
 	int		i;
-
+	int n ;
+	
+	n = 0;
 	i = 0;
 	words = 0;
 	if (!s)
 		return (NULL);
 	while (i < len)
-		words += count_word(s[i++]);
+	{
+		n = count_word(s[i++]);
+		if (n == 0)
+			return (NULL);
+		words += n;;
+	}
 	*wordsSize = words;
 	res = concatenate(s, len, words);
 	if (!res)

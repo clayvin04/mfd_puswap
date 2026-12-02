@@ -6,7 +6,7 @@
 /*   By: rudo <rudo@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 10:36:33 by eljessou          #+#    #+#             */
-/*   Updated: 2026/12/01 00:34:08 by rudo             ###   ########.fr       */
+/*   Updated: 2026/12/01 18:33:15 by rudo             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,11 +18,25 @@
 # include <unistd.h>
 #include<limits.h>
 
-typedef struct a_stack
+typedef struct s_node
 {
     int             val;
-    struct a_stack *next;
-} a_list;
+    int             index;
+    struct s_node *next;
+    struct s_node *prev;
+    
+} t_node;
+
+
+typedef struct s_stack
+{
+    t_node  *top;
+    int     size;
+    
+}t_stack;
+
+
+
 
 typedef enum s_strategy
 {
@@ -44,6 +58,6 @@ char	**ft_split(char  **s, int len, t_config *cfg, int *wordsSize);
 int     error_returned();
 int     handling(char **res, size_t words, t_config *cfg);
 int     ft_strcmp(const char *s1, const char *s2);
-char    init_stack(a_list **head, char **strs, int strsSize);
+int    init_stack(t_stack *a, char **strs, int strsSize);
 
 # endif

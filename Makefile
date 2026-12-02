@@ -23,4 +23,7 @@ clean:
 fclean: clean
 	rm -fr $(NAME)
 
+compile:
+	$(CC) main.c $(NAME)
+
 re: fclean ALL

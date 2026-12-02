@@ -1,53 +1,57 @@
 #include "../headers/push_swap.h"
 
-static int  check_prev(a_list **head, int val)
+int check_prev(t_stack *a, long val)   // 1 = no duplicate
 {
-    a_list  *curr;
+    t_node *tmp;
 
-    curr = *head;
-    while (curr)
+    tmp = a->top;
+    while (tmp)
     {
-        if(curr->val == val)
+        if (tmp->val == val)
             return (0);
-        curr = curr->next;
+        tmp = tmp->next;
     }
     return (1);
 }
 
-int	ft_lstadd_back(a_list **lst, int content)
+int ft_lstadd_back(t_stack *a, int val)
 {
-	a_list	*curr;
-	a_list	*p;
+    t_node *new;
+    t_node *last;
 
-	if (!lst)
-		return (0);
-	p = malloc(sizeof(a_list));
-	if (!p)
-		return (0);
-	p->val = content;
-	p->next = NULL;
-	if (!*lst)
-	{
-		*lst = p;
-		return (1);
-	}
-	curr = *lst;
-	while (curr->next)
-		curr = curr->next;
-	curr->next = p;
-	return (1);
+    new = malloc(sizeof(t_node));
+    if (!new)
+        return (0);
+    new->val = val;
+    new->index = 0;
+    new->next = NULL;
+    new->prev = NULL;
+    if (!a->top)
+        a->top = new;
+    else
+    {
+        last = a->top;
+        while (last->next)
+            last = last->next;
+        last->next = new;
+        new->prev = last;
+    }
+    a->size++;
+    return (1);
 }
 
-void	free_all(a_list **head)
+int free_all(t_stack *a)
 {
-	a_list	*next;
+    t_node *tmp;
 
-	while (head && *head)
-	{
-		next = (*head)->next;
-		free(*head);
-		(*head) = next;
-	}
+    while (a->top)
+    {
+        tmp = a->top->next;
+        free(a->top);
+        a->top = tmp;
+    }
+    a->size = 0;
+    return (0);
 }
 
 static long	ft_atoi(char *nptr)
@@ -74,27 +78,22 @@ static long	ft_atoi(char *nptr)
 	return ((long)(res * sign));
 }
 
-char    init_stack(a_list **head, char **strs, int strsSize)
+int init_stack(t_stack *a, char **strs, int strsSize)
 {
-    int		i;
-    long	val;
-    char	c;
+    int     i;
+    long    val;
 
     i = 0;
-    c = '\0';
     while (i < strsSize)
     {
-		if (strs[i][2] && (strs[i][0] == '-' && strs[i][1] == '-'))
-            c = strs[i][2];
-        else if ( strs[i][0] && !(strs[i][1] == '-' && strs[i][2] == '-'))
+        if (strs[i][0] && !(strs[i][0] == '-' && strs[i][1] == '-'))
         {
             val = ft_atoi(strs[i]);
-            if ( val > 2147483647 || val < -2147483648 || !check_prev(head, val))
-				return (free_all(head), '1');
-			if (!ft_lstadd_back(head, val))
-				return (free_all(head), '1');
+            if (val > 2147483647 || val < -2147483648
+                || !check_prev(a, val) || !ft_lstadd_back(a, val))
+                return (free_all(a), 0);
         }
         i++;
     }
-    return (c);
+    return (1);
 }
